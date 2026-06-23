@@ -12,6 +12,7 @@
       --navy: #0D1F3C;
       --gold: #C9A84C;
       --gold-light: #E8C96A;
+      --teal: #0E9F86;
       --cream: #FFFFFF;
       --cream-dark: #F5F7FA;
       --text: #0D1F3C;
@@ -27,7 +28,6 @@
       overflow-x: hidden;
     }
 
-    /* Subtle geometric background */
     body::before {
       content: '';
       position: fixed;
@@ -42,267 +42,118 @@
     .container {
       position: relative;
       z-index: 1;
-      max-width: 900px;
+      max-width: 1000px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Header */
-    header {
-      padding: 40px 0 32px;
-      text-align: center;
-    }
-
-    .logo-wrap {
-      display: inline-block;
-      margin-bottom: 16px;
-    }
-
-    .logo-wrap img {
-      height: 56px;
-      width: auto;
-      display: block;
-    }
+    header { padding: 40px 0 32px; text-align: center; }
+    .logo-wrap { display: inline-block; margin-bottom: 16px; }
+    .logo-wrap img { height: 56px; width: auto; display: block; }
 
     .tagline {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--text-muted);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
+      font-size: 15px; font-weight: 400; color: var(--text-muted);
+      letter-spacing: 0.15em; text-transform: uppercase;
     }
 
-    /* Divider */
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin: 28px 0 36px;
-    }
+    .divider { display: flex; align-items: center; gap: 14px; margin: 28px 0 36px; }
     .divider-line { flex: 1; height: 1px; background: var(--border); }
     .divider-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
 
-    /* Section label */
     .section-label {
       font-family: 'DM Mono', monospace;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 20px;
+      font-size: 10px; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 20px;
     }
 
-    /* Main app cards */
     .apps-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
       margin-bottom: 48px;
     }
 
     .app-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 28px;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden;
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 30px 26px; text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; position: relative; overflow: hidden;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
-
     .app-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
       background: linear-gradient(90deg, var(--navy), var(--gold));
-      opacity: 0;
-      transition: opacity 0.2s ease;
+      opacity: 0; transition: opacity 0.2s ease;
     }
-
-    .app-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 40px rgba(13,31,60,0.12);
-      border-color: var(--gold);
-    }
-
+    .app-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(13,31,60,0.12); border-color: var(--gold); }
     .app-card:hover::before { opacity: 1; }
 
     .app-icon {
-      width: 52px;
-      height: 52px;
-      background: var(--navy);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-      flex-shrink: 0;
+      width: 52px; height: 52px; background: var(--navy); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 20px; flex-shrink: 0;
     }
-
     .app-icon svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
     .app-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--navy);
-      margin-bottom: 8px;
-      line-height: 1.2;
+      font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600;
+      color: var(--navy); margin-bottom: 8px; line-height: 1.2;
     }
+    .app-desc { font-size: 12px; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; flex: 1; }
 
-    .app-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin-bottom: 20px;
-      flex: 1;
-    }
-
-    .app-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 20px;
-    }
-
+    .app-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
     .tag {
-      font-family: 'DM Mono', monospace;
-      font-size: 9px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      background: #FFFFFF;
+      font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px;
+      border-radius: 20px; border: 1px solid var(--border); color: var(--text-muted); background: #FFFFFF;
     }
 
     .app-cta {
-      font-family: 'DM Mono', monospace;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--gold);
-      letter-spacing: 0.06em;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500;
+      color: var(--gold); letter-spacing: 0.06em; display: flex; align-items: center; gap: 6px;
     }
-
-    .app-cta::after {
-      content: '→';
-      transition: transform 0.2s;
-    }
-
+    .app-cta::after { content: '→'; transition: transform 0.2s; }
     .app-card:hover .app-cta::after { transform: translateX(4px); }
 
-    /* Quick links */
-    .quick-section {
-      margin-bottom: 48px;
-    }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
+    .quick-section { margin-bottom: 48px; }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 
     .quick-link {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      text-decoration: none;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; text-decoration: none; color: var(--text);
+      display: flex; align-items: center; gap: 10px;
       transition: border-color 0.15s, background 0.15s;
     }
-
-    .quick-link:hover {
-      border-color: var(--navy);
-      background: #FFFFFF;
-    }
-
-    .quick-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
+    .quick-link:hover { border-color: var(--navy); }
+    .quick-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .quick-dot.sales { background: var(--navy); }
     .quick-dot.enquiry { background: var(--gold); }
+    .quick-text { font-size: 12px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .quick-text {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    footer { padding: 24px 0 40px; text-align: center; border-top: 1px solid var(--border); }
+    .footer-text { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 0.1em; }
+    .status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #10B981; margin-right: 6px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
-    /* Footer */
-    footer {
-      padding: 24px 0 40px;
-      text-align: center;
-      border-top: 1px solid var(--border);
-    }
-
-    .footer-text {
-      font-family: 'DM Mono', monospace;
-      font-size: 10px;
-      color: var(--text-muted);
-      letter-spacing: 0.1em;
-    }
-
-    .status-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #10B981;
-      margin-right: 6px;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-
-    /* Responsive */
-    @media (max-width: 600px) {
+    @media (max-width: 760px) {
       .apps-grid { grid-template-columns: 1fr; }
       .quick-grid { grid-template-columns: 1fr 1fr; }
       .logo-wrap img { height: 44px; }
     }
 
-    /* Entrance animations */
     .app-card { animation: fadeUp 0.5s ease both; }
-    .app-card:nth-child(1) { animation-delay: 0.1s; }
-    .app-card:nth-child(2) { animation-delay: 0.2s; }
+    .app-card:nth-child(1) { animation-delay: 0.08s; }
+    .app-card:nth-child(2) { animation-delay: 0.16s; }
+    .app-card:nth-child(3) { animation-delay: 0.24s; }
     .quick-link { animation: fadeUp 0.5s ease both; }
-    .quick-link:nth-child(1) { animation-delay: 0.25s; }
-    .quick-link:nth-child(2) { animation-delay: 0.3s; }
-    .quick-link:nth-child(3) { animation-delay: 0.35s; }
-    .quick-link:nth-child(4) { animation-delay: 0.4s; }
-    .quick-link:nth-child(5) { animation-delay: 0.45s; }
-    .quick-link:nth-child(6) { animation-delay: 0.5s; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+    .quick-link:nth-child(1) { animation-delay: 0.28s; }
+    .quick-link:nth-child(2) { animation-delay: 0.32s; }
+    .quick-link:nth-child(3) { animation-delay: 0.36s; }
+    .quick-link:nth-child(4) { animation-delay: 0.40s; }
+    .quick-link:nth-child(5) { animation-delay: 0.44s; }
+    .quick-link:nth-child(6) { animation-delay: 0.48s; }
+    .quick-link:nth-child(7) { animation-delay: 0.52s; }
+    .quick-link:nth-child(8) { animation-delay: 0.56s; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
 <body>
@@ -310,7 +161,7 @@
 
     <header>
       <div class="logo-wrap">
-        <img src="https://ingredientz-sales-crm.vercel.app/Ingredientz_Logo.jpg" alt="Ingredientz" />
+        <img src="https://main.d307vj03ao9rsp.amplifyapp.com/Ingredientz_Logo.jpg" alt="Ingredientz" />
       </div>
       <p class="tagline">Command Centre</p>
     </header>
@@ -325,23 +176,23 @@
 
     <div class="apps-grid">
 
-      <a class="app-card" href="https://ingredientz-sales-crm.vercel.app/sales/contacts" target="_blank">
+      <a class="app-card" href="https://main.d307vj03ao9rsp.amplifyapp.com/sales/contacts" target="_blank">
         <div class="app-icon">
           <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
         <div class="app-title">Lead Management</div>
-        <div class="app-desc">Contacts, pipeline, exhibitor library, multilingual email sequences, product master & sales analytics.</div>
+        <div class="app-desc">Contacts, pipeline, exhibitor library, multilingual email sequences, company map, demand intelligence & sales analytics.</div>
         <div class="app-tags">
           <span class="tag">Contacts</span>
           <span class="tag">Pipeline</span>
-          <span class="tag">Exhibitors</span>
+          <span class="tag">Map</span>
+          <span class="tag">Demand</span>
           <span class="tag">Sequences</span>
-          <span class="tag">Products</span>
         </div>
         <div class="app-cta">Open workspace</div>
       </a>
 
-      <a class="app-card" href="https://ingredientz-crm-v2.vercel.app/" target="_blank">
+      <a class="app-card" href="https://main.dqr5c4lv3fet6.amplifyapp.com/" target="_blank">
         <div class="app-icon">
           <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
         </div>
@@ -357,34 +208,49 @@
         <div class="app-cta">Open workspace</div>
       </a>
 
+      <a class="app-card" href="https://main.d32o75bcd1kw5p.amplifyapp.com/" target="_blank">
+        <div class="app-icon">
+          <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        </div>
+        <div class="app-title">Loopback</div>
+        <div class="app-desc">Email-as-task follow-up engine — sends, then auto-chases replies on a schedule from your own Gmail. Across all three workspaces.</div>
+        <div class="app-tags">
+          <span class="tag">Follow-ups</span>
+          <span class="tag">Auto-nudge</span>
+          <span class="tag">Gmail</span>
+          <span class="tag">Reminders</span>
+        </div>
+        <div class="app-cta">Open workspace</div>
+      </a>
+
     </div>
 
     <div class="quick-section">
       <p class="section-label">Quick access</p>
       <div class="quick-grid">
-        <a class="quick-link" href="https://ingredientz-sales-crm.vercel.app/sales/dashboard" target="_blank">
-          <div class="quick-dot sales"></div>
-          <span class="quick-text">Dashboard</span>
+        <a class="quick-link" href="https://main.d307vj03ao9rsp.amplifyapp.com/sales/dashboard" target="_blank">
+          <div class="quick-dot sales"></div><span class="quick-text">Dashboard</span>
         </a>
-        <a class="quick-link" href="https://ingredientz-sales-crm.vercel.app/sales/exhibitors" target="_blank">
-          <div class="quick-dot sales"></div>
-          <span class="quick-text">Exhibitors</span>
+        <a class="quick-link" href="https://main.d307vj03ao9rsp.amplifyapp.com/sales/map" target="_blank">
+          <div class="quick-dot sales"></div><span class="quick-text">Company Map</span>
         </a>
-        <a class="quick-link" href="https://ingredientz-sales-crm.vercel.app/sales/assign" target="_blank">
-          <div class="quick-dot sales"></div>
-          <span class="quick-text">Assign Leads</span>
+        <a class="quick-link" href="https://main.d307vj03ao9rsp.amplifyapp.com/sales/demand" target="_blank">
+          <div class="quick-dot sales"></div><span class="quick-text">Demand Intel</span>
         </a>
-        <a class="quick-link" href="https://ingredientz-sales-crm.vercel.app/sales/products" target="_blank">
-          <div class="quick-dot sales"></div>
-          <span class="quick-text">Product Master</span>
+        <a class="quick-link" href="https://main.d307vj03ao9rsp.amplifyapp.com/sales/exhibitors" target="_blank">
+          <div class="quick-dot sales"></div><span class="quick-text">Exhibitors</span>
         </a>
-        <a class="quick-link" href="https://ingredientz-crm-v2.vercel.app/enquiries" target="_blank">
-          <div class="quick-dot enquiry"></div>
-          <span class="quick-text">Enquiries</span>
+        <a class="quick-link" href="https://main.d307vj03ao9rsp.amplifyapp.com/sales/assign" target="_blank">
+          <div class="quick-dot sales"></div><span class="quick-text">Assign Leads</span>
         </a>
-        <a class="quick-link" href="https://ingredientz-crm-v2.vercel.app/quotations" target="_blank">
-          <div class="quick-dot enquiry"></div>
-          <span class="quick-text">Quotations</span>
+        <a class="quick-link" href="https://main.d307vj03ao9rsp.amplifyapp.com/sales/products" target="_blank">
+          <div class="quick-dot sales"></div><span class="quick-text">Product Master</span>
+        </a>
+        <a class="quick-link" href="https://main.dqr5c4lv3fet6.amplifyapp.com/enquiries" target="_blank">
+          <div class="quick-dot enquiry"></div><span class="quick-text">Enquiries</span>
+        </a>
+        <a class="quick-link" href="https://main.dqr5c4lv3fet6.amplifyapp.com/quotations" target="_blank">
+          <div class="quick-dot enquiry"></div><span class="quick-text">Quotations</span>
         </a>
       </div>
     </div>
