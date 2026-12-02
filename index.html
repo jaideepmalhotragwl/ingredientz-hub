@@ -69,7 +69,7 @@
 
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 16px;
       margin-bottom: 48px;
     }
@@ -115,6 +115,7 @@
     .app-card:hover .app-cta::after { transform: translateX(4px); }
 
     .quick-section { margin-bottom: 48px; }
+    .apps-grid { margin-bottom: 36px; }
     .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 
     .quick-link {
@@ -141,9 +142,9 @@
     }
 
     .app-card { animation: fadeUp 0.5s ease both; }
-    .app-card:nth-child(1) { animation-delay: 0.08s; }
-    .app-card:nth-child(2) { animation-delay: 0.16s; }
-    .app-card:nth-child(3) { animation-delay: 0.24s; }
+    .app-card:nth-child(2) { animation-delay: 0.08s; }
+    .app-card:nth-child(3) { animation-delay: 0.16s; }
+    .app-card:nth-child(4) { animation-delay: 0.24s; }
     .quick-link { animation: fadeUp 0.5s ease both; }
     .quick-link:nth-child(1) { animation-delay: 0.28s; }
     .quick-link:nth-child(2) { animation-delay: 0.32s; }
@@ -172,86 +173,124 @@
       <div class="divider-line"></div>
     </div>
 
-    <p class="section-label">Workspaces</p>
-
+    <p class="section-label">Core workspaces</p>
     <div class="apps-grid">
-
-      <a class="app-card" href="https://main.d307vj03ao9rsp.amplifyapp.com/sales/contacts" target="_blank">
-        <div class="app-icon">
-          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
-        <div class="app-title">Lead Management</div>
-        <div class="app-desc">Contacts, pipeline, exhibitor library, multilingual email sequences, company map, demand intelligence & sales analytics.</div>
-        <div class="app-tags">
-          <span class="tag">Contacts</span>
-          <span class="tag">Pipeline</span>
-          <span class="tag">Map</span>
-          <span class="tag">Demand</span>
-          <span class="tag">Sequences</span>
-        </div>
-        <div class="app-cta">Open workspace</div>
+      <a class="app-card" href="https://sales.ingredientz.co/sales/contacts" target="_blank" rel="noopener">
+        <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="app-title">Sales CRM</div>
+        <div class="app-desc">Leads, companies, Scout sales agent, campaigns, company map, exhibitors, demand intelligence & sales analytics.</div>
+        <div class="app-tags"><span class="tag">Scout</span><span class="tag">Leads</span><span class="tag">Campaigns</span><span class="tag">Map</span></div>
+        <div class="app-cta">sales.ingredientz.co</div>
       </a>
-
-      <a class="app-card" href="https://main.dqr5c4lv3fet6.amplifyapp.com/" target="_blank">
-        <div class="app-icon">
-          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-        </div>
-        <div class="app-title">Customer Management</div>
-        <div class="app-desc">Enquiries, quotations, email threads, task management, supplier portal & customer master database.</div>
-        <div class="app-tags">
-          <span class="tag">Enquiries</span>
-          <span class="tag">Quotations</span>
-          <span class="tag">Emails</span>
-          <span class="tag">Tasks</span>
-          <span class="tag">Suppliers</span>
-        </div>
-        <div class="app-cta">Open workspace</div>
+      <a class="app-card" href="https://crm.ingredientz.co/" target="_blank" rel="noopener">
+        <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <div class="app-title">Enquiry CRM</div>
+        <div class="app-desc">Enquiries, quotations, Quote Desk, orders, Team Room, tasks, suppliers & customer master.</div>
+        <div class="app-tags"><span class="tag">Enquiries</span><span class="tag">Quotes</span><span class="tag">Orders</span><span class="tag">Team Room</span></div>
+        <div class="app-cta">crm.ingredientz.co</div>
       </a>
+      <a class="app-card" href="https://leadroom.ingredientz.co/scan.html" target="_blank" rel="noopener">
+        <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg></div>
+        <div class="app-title">Lead Room</div>
+        <div class="app-desc">Scan business cards and brochures at shows and keep your discussion notes in one thread.</div>
+        <div class="app-tags"><span class="tag">Card scan</span><span class="tag">Brochures</span><span class="tag">Shows</span></div>
+        <div class="app-cta">leadroom.ingredientz.co</div>
+      </a>
+    </div>
 
-      <a class="app-card" href="https://main.d32o75bcd1kw5p.amplifyapp.com/" target="_blank">
-        <div class="app-icon">
-          <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-        </div>
+    <p class="section-label">Operations portals</p>
+    <div class="apps-grid">
+      <a class="app-card" href="https://quality.ingredientz.co/" target="_blank" rel="noopener">
+        <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+        <div class="app-title">Quality Portal</div>
+        <div class="app-desc">Order QC, lot numbers, COAs and quality documents for every order.</div>
+        <div class="app-tags"><span class="tag">QC</span><span class="tag">Lots</span><span class="tag">COA</span></div>
+        <div class="app-cta">quality.ingredientz.co</div>
+      </a>
+      <a class="app-card" href="https://stock.ingredientz.co/" target="_blank" rel="noopener">
+        <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+        <div class="app-title">Stock Portal</div>
+        <div class="app-desc">Excess-inventory listings and public stock map — QC-checked, 12+ months shelf life.</div>
+        <div class="app-tags"><span class="tag">Excess stock</span><span class="tag">Map</span><span class="tag">RFQ</span></div>
+        <div class="app-cta">stock.ingredientz.co</div>
+      </a>
+      <a class="app-card" href="https://hr.ingredientz.co/" target="_blank" rel="noopener">
+        <div class="app-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17a3.5 3.5 0 0 1 7 0"/><line x1="15" y1="10" x2="19" y2="10"/><line x1="15" y1="14" x2="19" y2="14"/></svg></div>
+        <div class="app-title">HR Portal</div>
+        <div class="app-desc">Attendance, leave, holidays and salary slips for the team.</div>
+        <div class="app-tags"><span class="tag">Attendance</span><span class="tag">Leave</span><span class="tag">Payslips</span></div>
+        <div class="app-cta">hr.ingredientz.co</div>
+      </a>
+      <a class="app-card" href="https://cpa.ingredientz.co/" target="_blank" rel="noopener">
+        <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="16" y2="11"/></svg></div>
+        <div class="app-title">CPA Portal</div>
+        <div class="app-desc">Read-only order review for the accounting firm, with queries and replies.</div>
+        <div class="app-tags"><span class="tag">Accounts</span><span class="tag">Orders</span><span class="tag">Queries</span></div>
+        <div class="app-cta">cpa.ingredientz.co</div>
+      </a>
+    </div>
+
+    <p class="section-label">Follow-up &amp; assistants</p>
+    <div class="apps-grid">
+      <a class="app-card" href="https://main.d32o75bcd1kw5p.amplifyapp.com/" target="_blank" rel="noopener">
+        <div class="app-icon"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
         <div class="app-title">Loopback</div>
-        <div class="app-desc">Email-as-task follow-up engine — sends, then auto-chases replies on a schedule from your own Gmail. Across all three workspaces.</div>
-        <div class="app-tags">
-          <span class="tag">Follow-ups</span>
-          <span class="tag">Auto-nudge</span>
-          <span class="tag">Gmail</span>
-          <span class="tag">Reminders</span>
-        </div>
-        <div class="app-cta">Open workspace</div>
+        <div class="app-desc">Email-as-task follow-up engine — sends, then auto-chases replies on a schedule from your own Gmail.</div>
+        <div class="app-tags"><span class="tag">Follow-ups</span><span class="tag">Auto-nudge</span><span class="tag">Gmail</span></div>
+        <div class="app-cta">Open</div>
       </a>
+      <a class="app-card" href="https://main.d35rd3mecbmj1k.amplifyapp.com/" target="_blank" rel="noopener">
+        <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div class="app-title">Follow-up Desk</div>
+        <div class="app-desc">Daily digest of every ingredientz.co mailbox — slow replies, new enquiries and problem flags.</div>
+        <div class="app-tags"><span class="tag">Digest</span><span class="tag">Alerts</span><span class="tag">Mailboxes</span></div>
+        <div class="app-cta">Open</div>
+      </a>
+      <a class="app-card" href="https://main.d2h1c3m2jbo6p1.amplifyapp.com/" target="_blank" rel="noopener">
+        <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div class="app-title">Maya</div>
+        <div class="app-desc">Personal assistant — tasks, calendar, email and team task assignment.</div>
+        <div class="app-tags"><span class="tag">Tasks</span><span class="tag">Calendar</span><span class="tag">Email</span></div>
+        <div class="app-cta">Open</div>
+      </a>
+    </div>
 
+    <p class="section-label">Public websites</p>
+    <div class="apps-grid">
+      <a class="app-card" href="https://ingredientz.co/" target="_blank" rel="noopener">
+        <div class="app-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="app-title">Ingredientz</div>
+        <div class="app-desc">Main website with supplier and customer login, Formula Tool and enquiry forms.</div>
+        <div class="app-tags"><span class="tag">Website</span><span class="tag">Suppliers</span><span class="tag">Customers</span></div>
+        <div class="app-cta">ingredientz.co</div>
+      </a>
+      <a class="app-card" href="https://purecolostrum.co/" target="_blank" rel="noopener">
+        <div class="app-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="app-title">Pure Colostrum</div>
+        <div class="app-desc">Colostrum ingredients website.</div>
+        <div class="app-tags"><span class="tag">Colostrum</span><span class="tag">Website</span></div>
+        <div class="app-cta">purecolostrum.co</div>
+      </a>
+      <a class="app-card" href="https://coconutz.co/" target="_blank" rel="noopener">
+        <div class="app-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="app-title">Coconutz</div>
+        <div class="app-desc">Coconut ingredients website.</div>
+        <div class="app-tags"><span class="tag">Coconut</span><span class="tag">Website</span></div>
+        <div class="app-cta">coconutz.co</div>
+      </a>
     </div>
 
     <div class="quick-section">
       <p class="section-label">Quick access</p>
       <div class="quick-grid">
-        <a class="quick-link" href="https://main.d307vj03ao9rsp.amplifyapp.com/sales/dashboard" target="_blank">
-          <div class="quick-dot sales"></div><span class="quick-text">Dashboard</span>
-        </a>
-        <a class="quick-link" href="https://main.d307vj03ao9rsp.amplifyapp.com/sales/map" target="_blank">
-          <div class="quick-dot sales"></div><span class="quick-text">Company Map</span>
-        </a>
-        <a class="quick-link" href="https://main.d307vj03ao9rsp.amplifyapp.com/sales/demand" target="_blank">
-          <div class="quick-dot sales"></div><span class="quick-text">Demand Intel</span>
-        </a>
-        <a class="quick-link" href="https://main.d307vj03ao9rsp.amplifyapp.com/sales/exhibitors" target="_blank">
-          <div class="quick-dot sales"></div><span class="quick-text">Exhibitors</span>
-        </a>
-        <a class="quick-link" href="https://main.d307vj03ao9rsp.amplifyapp.com/sales/assign" target="_blank">
-          <div class="quick-dot sales"></div><span class="quick-text">Assign Leads</span>
-        </a>
-        <a class="quick-link" href="https://main.d307vj03ao9rsp.amplifyapp.com/sales/products" target="_blank">
-          <div class="quick-dot sales"></div><span class="quick-text">Product Master</span>
-        </a>
-        <a class="quick-link" href="https://main.dqr5c4lv3fet6.amplifyapp.com/enquiries" target="_blank">
-          <div class="quick-dot enquiry"></div><span class="quick-text">Enquiries</span>
-        </a>
-        <a class="quick-link" href="https://main.dqr5c4lv3fet6.amplifyapp.com/quotations" target="_blank">
-          <div class="quick-dot enquiry"></div><span class="quick-text">Quotations</span>
-        </a>
+        <a class="quick-link" href="https://sales.ingredientz.co/sales/dashboard" target="_blank" rel="noopener"><div class="quick-dot sales"></div><span class="quick-text">Dashboard</span></a>
+        <a class="quick-link" href="https://sales.ingredientz.co/sales/map" target="_blank" rel="noopener"><div class="quick-dot sales"></div><span class="quick-text">Company Map</span></a>
+        <a class="quick-link" href="https://sales.ingredientz.co/sales/demand" target="_blank" rel="noopener"><div class="quick-dot sales"></div><span class="quick-text">Demand Intel</span></a>
+        <a class="quick-link" href="https://sales.ingredientz.co/sales/exhibitors" target="_blank" rel="noopener"><div class="quick-dot sales"></div><span class="quick-text">Exhibitors</span></a>
+        <a class="quick-link" href="https://sales.ingredientz.co/sales/assign" target="_blank" rel="noopener"><div class="quick-dot sales"></div><span class="quick-text">Assign Leads</span></a>
+        <a class="quick-link" href="https://sales.ingredientz.co/sales/products" target="_blank" rel="noopener"><div class="quick-dot sales"></div><span class="quick-text">Product Master</span></a>
+        <a class="quick-link" href="https://crm.ingredientz.co/enquiries" target="_blank" rel="noopener"><div class="quick-dot enquiry"></div><span class="quick-text">Enquiries</span></a>
+        <a class="quick-link" href="https://crm.ingredientz.co/quotations" target="_blank" rel="noopener"><div class="quick-dot enquiry"></div><span class="quick-text">Quotations</span></a>
       </div>
     </div>
 
